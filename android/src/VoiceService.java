@@ -14,7 +14,7 @@ public final class VoiceService extends Service {
         startForeground(5, new Notification.Builder(this, "voice")
             .setSmallIcon(android.R.drawable.stat_sys_phone_call)
             .setContentTitle("辅导白板 · 正在语音通话")
-            .setContentText("点此返回白板挂断语音").setOngoing(true).setContentIntent(open).build());
+            .setContentText("点此返回白板，可将本机麦克风静音").setOngoing(true).setContentIntent(open).build());
         lock = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "tutor:voice");
         lock.acquire();
     }
