@@ -1,0 +1,7 @@
+<resources>
+    <style name="Tutor" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:colorAccent">#12685D</item>
+    </style>
+</resources>

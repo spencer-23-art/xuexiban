@@ -1,0 +1,15 @@
+.local/
+node_modules/
+data/
+*.env
+.env*
+**/build/
+.gradle/
+*.jks
+*.keystore
+*.apk
+*.pem
+*.zip
+*.tar.gz
+__pycache__/
+local.properties
