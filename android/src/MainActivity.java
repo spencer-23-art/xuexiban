@@ -54,6 +54,17 @@ public final class MainActivity extends Activity {
         fullscreen();
         web = new WebView(this);
         setContentView(web);
+        // Keep handwriting in the canvas. Leave ordinary touch and pinch scrolling buffered.
+        if (android.os.Build.VERSION.SDK_INT >= 33) web.setAutoHandwritingEnabled(false);
+        web.setOnTouchListener((view, event) -> {
+            int action = event.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
+                int tool = event.getToolType(event.getActionIndex());
+                if (tool == MotionEvent.TOOL_TYPE_STYLUS || tool == MotionEvent.TOOL_TYPE_ERASER)
+                    view.requestUnbufferedDispatch(event);
+            }
+            return false;
+        });
         WebSettings settings = web.getSettings();
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
